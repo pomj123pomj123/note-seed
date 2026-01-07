@@ -16,6 +16,7 @@ export class AppComponent implements OnInit {
   // title = 'note-seed';
   title = '';
   list: { title: string; done: boolean }[] = [];
+  showDone = true;
 
   ngOnInit() {
     const raw = localStorage.getItem(STORAGE_KEY);
