@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
+const STORAGE_KEY = 'today-has-list';
 
 @Component({
   selector: 'app-root',
@@ -9,14 +11,29 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
-export class AppComponent {
+
+export class AppComponent implements OnInit {
   // title = 'note-seed';
   title = '';
   list: string[] = [];
 
+  ngOnInit() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      this.list = JSON.parse(raw);
+    }
+  }
+
   add() {
     if (!this.title.trim()) return;
+    
     this.list.unshift(this.title);
+    
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(this.list)
+    );
+
     this.title = '';
   }
 }
