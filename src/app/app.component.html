@@ -328,8 +328,15 @@
 <button (click)="add()">新增</button>
 
 <ul>
-  <li *ngFor="let item of list">
-    {{ item }}
+  <li *ngFor="let item of list; let i = index">
+    <span
+      (click)="toggle(item)"
+      [class.done]="item.done"
+    >
+      {{ item.title }}
+    </span>
+
+    <button class="delete" (click)="remove(i)">✕</button>
   </li>
 </ul>
 

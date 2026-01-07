@@ -1,0 +1,24 @@
+.done{
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.delete {
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.item:hover .delete {
+  opacity: 0.5;
+}
+
+.delete:hover {
+  opacity: 1;
+}
