@@ -1,0 +1,24 @@
+<div>
+  <span class="toggle" [class.active]="!showDone" (click)="showDone = !showDone">
+    {{ showDone ? 'EVERYTHING' : 'NOW' }}
+  </span>
+</div>
+
+<input [(ngModel)]="title" placeholder="輸入筆記標題" />
+<button (click)="add()">新增</button>
+
+<ul>
+  <ng-container *ngFor="let item of todayList; let i = index">
+    <li *ngIf="showDone || !item.done">
+      <span
+        (click)="toggle(item)"
+        [class.done]="item.done"
+      >
+        {{ item.title }}
+      </span>
+
+      <button class="delete" (click)="remove(item)">✕</button>
+      <!-- <span class="delete" (click)="remove(i)">✕</span> -->
+    </li>
+  </ng-container>
+</ul>

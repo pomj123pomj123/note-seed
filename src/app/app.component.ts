@@ -13,43 +13,10 @@ const STORAGE_KEY = 'today-has-list';
 })
 
 export class AppComponent implements OnInit {
-  // title = 'note-seed';
-  title = '';
-  list: { title: string; done: boolean }[] = [];
-  showDone = true;
 
+  title = 'note-seed';
   ngOnInit() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      this.list = JSON.parse(raw);
-    }
+
   }
 
-  add() {
-    if (!this.title.trim()) return;
-
-    this.list.unshift({    
-      title: this.title,
-      done: false,
-    });
-    
-    this.title = '';
-  }
-
-  toggle(item: { title: string; done: boolean }) {
-    item.done = !item.done;
-    this.save();
-  }
-
-  remove(index: number) {
-    this.list.splice(index, 1);
-    this.save(); // 或 this.done();
-  }
-
-  save() {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(this.list)
-    );
-  }
 }
